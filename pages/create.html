@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Create a Sticker Pack | Sticker Ninja</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/main.css"/>
+<style>
+.create-layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:60px 0 80px;align-items:start;}
+.upload-zone{border:2px dashed var(--card-border);border-radius:var(--radius-xl);padding:50px 40px;text-align:center;cursor:pointer;transition:var(--transition-slow);background:var(--card-bg);display:block;}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--orange);background:rgba(232,98,42,0.04);}
+.upload-zone h3{font-family:var(--font-display);font-size:1.25rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:8px;}
+.upload-zone p{font-size:0.85rem;color:var(--muted);}
+.editor-panel{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius-xl);padding:32px;margin-top:24px;}
+.editor-panel h3{font-family:var(--font-display);font-size:1.1rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:24px;}
+.form-group{margin-bottom:18px;}
+.form-label{display:block;font-size:0.75rem;font-weight:700;font-family:var(--font-display);color:var(--muted);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:7px;}
+.form-input{width:100%;background:var(--dark);border:1px solid var(--card-border);border-radius:var(--radius-sm);padding:11px 14px;font-family:var(--font-body);font-size:0.9rem;color:var(--white);outline:none;transition:var(--transition);}
+.form-input:focus{border-color:var(--orange);}
+.form-input::placeholder{color:var(--muted);}
+.tag-row{display:flex;gap:8px;}
+.tags-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;min-height:22px;}
+.tag-chip{background:var(--dark);border:1px solid var(--card-border);border-radius:100px;padding:4px 10px 4px 12px;font-size:0.75rem;color:var(--light-muted);display:flex;align-items:center;gap:6px;}
+.tag-chip button{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem;padding:0;line-height:1;}
+.tag-chip button:hover{color:var(--coral);}
+.ai-box{background:rgba(232,98,42,0.06);border:1px solid rgba(232,98,42,0.18);border-radius:var(--radius-md);padding:16px;margin-top:12px;}
+.ai-box h4{font-family:var(--font-display);font-size:0.78rem;font-weight:700;color:var(--orange);margin-bottom:10px;}
+.ai-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.ai-tag{background:rgba(232,98,42,0.1);color:var(--orange);border:1px solid rgba(232,98,42,0.22);border-radius:100px;padding:4px 12px;font-size:0.75rem;cursor:pointer;transition:var(--transition);font-family:var(--font-display);font-weight:600;}
+.ai-tag:hover{background:rgba(232,98,42,0.22);}
+.prev-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;min-height:70px;}
+.prev-cell{aspect-ratio:1;background:var(--dark);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;border:2px dashed var(--card-border);overflow:hidden;}
+.prev-cell img{width:100%;height:100%;object-fit:contain;border-radius:8px;}
+.pub-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;}
+.pub-opt{background:var(--dark);border:2px solid var(--card-border);border-radius:var(--radius-md);padding:14px;cursor:pointer;transition:var(--transition);text-align:center;}
+.pub-opt:hover,.pub-opt.active{border-color:var(--orange);background:rgba(232,98,42,0.04);}
+.pub-opt h5{font-family:var(--font-display);font-size:0.82rem;font-weight:700;}
+.pub-opt p{font-size:0.7rem;color:var(--muted);margin-top:2px;}
+.info-panel{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius-lg);padding:24px;margin-bottom:20px;}
+.info-panel h4{font-family:var(--font-display);font-size:0.9rem;font-weight:700;margin-bottom:14px;}
+.steps-list{list-style:none;counter-reset:s;}
+.steps-list li{counter-increment:s;display:flex;gap:12px;margin-bottom:14px;font-size:0.85rem;color:var(--light-muted);line-height:1.6;}
+.steps-list li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:24px;height:24px;min-width:24px;background:var(--dark);border:1px solid var(--card-border);border-radius:50%;font-family:var(--font-display);font-weight:700;font-size:0.75rem;color:var(--orange);}
+.earn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;}
+.earn-stat{background:var(--dark);border-radius:var(--radius-md);padding:14px;text-align:center;}
+.earn-stat .n{font-family:var(--font-display);font-size:1.5rem;font-weight:800;}
+.earn-stat .l{font-size:0.72rem;color:var(--muted);margin-top:2px;}
+@media(max-width:768px){.create-layout{grid-template-columns:1fr;}.pub-opts{grid-template-columns:1fr;}}
+</style>
+</head>
+<body><nav class="nav" id="nav">
+  <a href="/" class="nav-logo">
+    <span class="logo-mark-img">SN</span>
+    <span class="logo-text">Sticker<span class="logo-accent">Ninja</span></span>
+    <span class="logo-by">by Contentika</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/pages/explore.html" id="nl-explore">Explore</a></li>
+    <li><a href="/pages/create.html" id="nl-create">Create</a></li>
+    <li><a href="/pages/collections.html" id="nl-collections">Collections</a></li>
+    <li><a href="/pages/creators.html" id="nl-creators">Creators</a></li>
+    <li class="nav-dropdown">
+      <a href="#" onclick="return false">Company ▾</a>
+      <ul class="dropdown-menu">
+        <li><a href="/pages/about.html" id="nl-about">About Sticker Ninja</a></li>
+        <li><a href="https://contentika.com/about-us/" target="_blank">About Contentika</a></li>
+        <li><a href="https://contentika.com/contact/" target="_blank">Contact</a></li>
+        <li><a href="https://contentika.com/blogs/" target="_blank">Blog</a></li>
+      </ul>
+    </li>
+  </ul>
+  <div class="nav-actions">
+    <a href="https://contentika.com/contact/" target="_blank" class="btn-ghost">Contact</a>
+    <a href="https://calendly.com/contentika/let-s-talk" target="_blank" class="btn-primary">Book a call</a>
+  </div>
+  <button class="nav-burger" id="navBurger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="/pages/explore.html">Explore</a>
+  <a href="/pages/create.html">Create</a>
+  <a href="/pages/collections.html">Collections</a>
+  <a href="/pages/creators.html">Creators</a>
+  <a href="/pages/about.html">About</a>
+  <a href="https://contentika.com/contact/" target="_blank">Contact</a>
+  <a href="https://calendly.com/contentika/let-s-talk" target="_blank" class="btn-primary" style="margin-top:1rem;display:block;text-align:center;">Book a free call</a>
+</div>
+<section class="page-header">
+  <div class="container">
+    <span class="section-tag">Creator tools</span>
+    <h1>Create your pack</h1>
+    <p>Upload images, add AI tags, and publish to 4M+ users in minutes.</p>
+  </div>
+</section>
+<div class="container">
+  <div class="create-layout">
+    <div>
+      <label class="upload-zone" id="uploadZone">
+        <input type="file" id="fileInput" accept="image/*" multiple style="display:none"/>
+        <div style="font-size:3.5rem;margin-bottom:18px;">📁</div>
+        <h3>Drop your images here</h3>
+        <p>PNG, WEBP, GIF · Max 512KB · Up to 30 stickers</p>
+        <br/>
+        <span class="btn-primary" style="pointer-events:none;display:inline-block;margin-top:8px;">Choose files</span>
+      </label>
+      <div class="editor-panel">
+        <h3>Pack details</h3>
+        <div class="form-group">
+          <label class="form-label">Pack name</label>
+          <input type="text" id="packName" class="form-input" placeholder="e.g. My Epic Meme Pack"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Preview</label>
+          <div class="prev-grid" id="prevGrid">
+            <div class="prev-cell">+</div><div class="prev-cell">+</div>
+            <div class="prev-cell">+</div><div class="prev-cell">+</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tags</label>
+          <div class="tag-row">
+            <input type="text" id="tagInput" class="form-input" placeholder="Add a tag..." style="flex:1"/>
+            <button class="btn-ghost" id="addTagBtn">Add</button>
+          </div>
+          <div class="tags-list" id="tagsList"></div>
+          <div class="ai-box"><h4>🤖 AI suggested tags</h4><div class="ai-tags" id="aiTags"></div></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Publish as</label>
+          <div class="pub-opts">
+            <div class="pub-opt active" id="pubFree"><div style="font-size:1.4rem;margin-bottom:6px;">🌍</div><h5>Free</h5><p>Available to everyone</p></div>
+            <div class="pub-opt" id="pubPremium"><div style="font-size:1.4rem;margin-bottom:6px;">💎</div><h5>Premium</h5><p>Earn 80% revenue</p></div>
+          </div>
+        </div>
+        <button class="btn-primary btn-lg" style="width:100%" id="publishBtn">Publish pack ✦</button>
+      </div>
+    </div>
+    <div>
+      <div class="info-panel">
+        <h4>📝 How it works</h4>
+        <ul class="steps-list">
+          <li>Upload PNG or WebP images — transparent backgrounds work best</li>
+          <li>Our AI automatically tags by category, mood, and style</li>
+          <li>Name your pack and choose free or premium publishing</li>
+          <li>Hit publish — live to the community instantly</li>
+          <li>Users add your pack to WhatsApp with one tap</li>
+        </ul>
+      </div>
+      <div class="info-panel">
+        <h4>✅ Image guidelines</h4>
+        <ul class="steps-list">
+          <li>Minimum 512×512px for crisp rendering on all devices</li>
+          <li>PNG with transparency preferred — no white boxes</li>
+          <li>Max 512KB per sticker (auto-compressed on upload)</li>
+          <li>No copyrighted characters or licensed IP</li>
+          <li>No harmful, explicit, or hateful content</li>
+        </ul>
+      </div>
+      <div class="info-panel">
+        <h4>💰 Creator earnings</h4>
+        <p style="font-size:0.88rem;color:var(--light-muted);line-height:1.65;">Premium pack creators earn <strong style="color:var(--orange)">80% of every sale</strong>. Set your own price. Paid monthly via bank or mobile money — a Contentika creator programme benefit.</p>
+        <div class="earn-grid">
+          <div class="earn-stat"><div class="n" style="color:var(--orange)">80%</div><div class="l">Creator cut</div></div>
+          <div class="earn-stat"><div class="n">$0</div><div class="l">Upload cost</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="nav-logo" style="margin-bottom:14px;display:inline-flex;">
+        <span class="logo-mark-img">SN</span>
+        <span class="logo-text">Sticker<span class="logo-accent">Ninja</span></span>
+      </a>
+      <p>A Contentika multimedia product. The world's most powerful sticker platform for WhatsApp and beyond.</p>
+      <div class="footer-contentika-tag">Powered by <a href="https://contentika.com" target="_blank" class="contentika-link">Contentika</a> — Data-Driven Content Marketing</div>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/company/contentika" target="_blank" class="social-link">LinkedIn</a>
+        <a href="https://twitter.com/contentika" target="_blank" class="social-link">Twitter</a>
+        <a href="https://www.instagram.com/contentika" target="_blank" class="social-link">Instagram</a>
+        <a href="https://www.facebook.com/contentika" target="_blank" class="social-link">Facebook</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="fl-col"><h4>Product</h4><a href="/pages/explore.html">Explore</a><a href="/pages/create.html">Create</a><a href="/pages/collections.html">Collections</a><a href="/pages/creators.html">Creators</a></div>
+      <div class="fl-col"><h4>Company</h4><a href="/pages/about.html">About</a><a href="https://contentika.com/service/" target="_blank">Services</a><a href="https://contentika.com/contact/" target="_blank">Contact</a><a href="https://contentika.com/blogs/" target="_blank">Blog</a></div>
+      <div class="fl-col"><h4>Resources</h4><a href="https://contentika.com/case-studies/" target="_blank">Case Studies</a><a href="https://contentika.com/downloads/" target="_blank">Ebooks</a><a href="https://contentika.com/tools/" target="_blank">Tools</a><a href="https://contentika.com/terms-and-conditions/" target="_blank">Terms</a></div>
+      <div class="fl-col"><h4>Newsletter</h4><p style="font-size:0.8rem;color:var(--muted);margin-bottom:10px;line-height:1.5;">Content marketing tips, weekly.</p>
+        <div class="footer-newsletter"><input type="email" placeholder="your@email.com" class="nl-input" id="nlEmail"/><button class="btn-primary" style="padding:8px 14px;font-size:0.78rem;" onclick="nlSubmit()">Go</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <span>© 2025 Prime Chale Inc dba Contentika® · Sticker Ninja. All rights reserved.</span>
+      <span>Made with ✦ for expressers everywhere</span>
+    </div>
+  </div>
+</footer>
+<script src="/js/main.js"></script>
+<script>function nlSubmit(){var v=document.getElementById('nlEmail').value.trim();if(!v||!v.includes('@')){showToast('⚠️ Enter a valid email');return;}showToast('✅ Subscribed!');document.getElementById('nlEmail').value='';}</script>
+<script>
+var AI_POOL=['funny','meme','reaction','trending','viral','2025','dark humor','relatable','wholesome','savage','mood','sarcasm','celebratory','lowkey','chaotic','nollywood','anime','k-pop','gen-z','retro'];
+var tags = [];
+var pubOption = 'free';
+
+// Drag & drop
+var zone = document.getElementById('uploadZone');
+zone.addEventListener('dragover', function(e){e.preventDefault();zone.classList.add('drag');});
+zone.addEventListener('dragleave', function(){zone.classList.remove('drag');});
+zone.addEventListener('drop', function(e){e.preventDefault();zone.classList.remove('drag');handleFiles(e.dataTransfer.files);});
+document.getElementById('fileInput').addEventListener('change', function(e){handleFiles(e.target.files);});
+document.getElementById('tagInput').addEventListener('keydown', function(e){if(e.key==='Enter'){e.preventDefault();addTag();}});
+document.getElementById('addTagBtn').onclick = addTag;
+document.getElementById('pubFree').onclick = function(){setPub('free');};
+document.getElementById('pubPremium').onclick = function(){setPub('premium');};
+document.getElementById('publishBtn').onclick = publishPack;
+
+function handleFiles(files) {
+  var pg = document.getElementById('prevGrid'); pg.innerHTML = '';
+  Array.from(files).slice(0,8).forEach(function(file){
+    var cell = document.createElement('div'); cell.className = 'prev-cell';
+    var img = document.createElement('img'); img.src = URL.createObjectURL(file);
+    cell.appendChild(img); pg.appendChild(cell);
+  });
+  for (var i = Math.min(files.length,8); i < 8; i++) {
+    var c = document.createElement('div'); c.className = 'prev-cell'; c.textContent = '+'; pg.appendChild(c);
+  }
+  genAI(); showToast('✅ ' + files.length + ' sticker(s) uploaded!');
+}
+
+function genAI() {
+  var el = document.getElementById('aiTags'); el.innerHTML = '';
+  var sug = AI_POOL.slice().sort(function(){return 0.5-Math.random();}).slice(0,6);
+  sug.forEach(function(t){
+    var s = document.createElement('span'); s.className = 'ai-tag'; s.textContent = t;
+    s.onclick = function(){addTagStr(t);}; el.appendChild(s);
+  });
+}
+
+function addTag() { var inp = document.getElementById('tagInput'); addTagStr(inp.value.trim()); inp.value = ''; }
+function addTagStr(v) { if (!v || tags.includes(v)) return; tags.push(v); renderTags(); }
+function renderTags() {
+  var l = document.getElementById('tagsList'); l.innerHTML = '';
+  tags.forEach(function(t,i){
+    var s = document.createElement('span'); s.className = 'tag-chip';
+    s.innerHTML = t + ' <button onclick="removeTag('+i+')">×</button>'; l.appendChild(s);
+  });
+}
+function removeTag(i) { tags.splice(i,1); renderTags(); }
+function setPub(o) { pubOption=o; document.getElementById('pubFree').classList.toggle('active',o==='free'); document.getElementById('pubPremium').classList.toggle('active',o==='premium'); }
+function publishPack() {
+  var n = document.getElementById('packName').value.trim();
+  if (!n) { showToast('⚠️ Give your pack a name first!'); return; }
+  showToast('🚀 "' + n + '" published! Now live for the community.');
+}
+genAI();
+</script>
+</body></html>

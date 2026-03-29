@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Explore Stickers | Sticker Ninja</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/main.css"/>
+<style>
+.explore-layout{display:grid;grid-template-columns:220px 1fr;gap:32px;padding:40px 0 80px;}
+.sidebar{position:sticky;top:88px;height:fit-content;}
+.sidebar-section{margin-bottom:24px;}
+.sidebar-section h3{font-family:var(--font-display);font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.s-cat{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:var(--radius-sm);cursor:pointer;transition:var(--transition);color:var(--light-muted);font-size:0.85rem;}
+.s-cat:hover,.s-cat.active{background:var(--card-bg);color:var(--white);}
+.s-cat.active{color:var(--orange);}
+.main-area h2{font-family:var(--font-display);font-size:1.5rem;font-weight:800;letter-spacing:-0.03em;margin-bottom:4px;}
+.result-count{font-size:0.82rem;color:var(--muted);margin-bottom:24px;}
+.export-fab{position:fixed;bottom:32px;right:32px;background:var(--orange);color:#fff;border:none;border-radius:100px;padding:14px 22px;font-family:var(--font-display);font-weight:700;font-size:0.9rem;cursor:pointer;box-shadow:0 8px 32px rgba(232,98,42,0.4);z-index:100;display:flex;align-items:center;gap:8px;transform:translateY(120px);opacity:0;transition:transform 0.35s cubic-bezier(.4,0,.2,1),opacity 0.35s;}
+.export-fab.visible{transform:translateY(0);opacity:1;}
+.export-fab:hover{filter:brightness(1.1);}
+.sel-count{background:rgba(0,0,0,0.25);border-radius:100px;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;}
+.sel-btn.sel{background:rgba(232,98,42,0.12)!important;border-color:var(--orange)!important;color:var(--orange)!important;}
+.no-results{color:var(--muted);padding:60px 0;text-align:center;grid-column:1/-1;}
+@media(max-width:900px){.explore-layout{grid-template-columns:1fr;}.sidebar{position:static;}}
+@media(max-width:768px){.export-fab{bottom:20px;right:16px;}}
+</style><script src="/js/data.js"></script>
+</head>
+<body><nav class="nav" id="nav">
+  <a href="/" class="nav-logo">
+    <span class="logo-mark-img">SN</span>
+    <span class="logo-text">Sticker<span class="logo-accent">Ninja</span></span>
+    <span class="logo-by">by Contentika</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/pages/explore.html" id="nl-explore">Explore</a></li>
+    <li><a href="/pages/create.html" id="nl-create">Create</a></li>
+    <li><a href="/pages/collections.html" id="nl-collections">Collections</a></li>
+    <li><a href="/pages/creators.html" id="nl-creators">Creators</a></li>
+    <li class="nav-dropdown">
+      <a href="#" onclick="return false">Company &#9662;</a>
+      <ul class="dropdown-menu">
+        <li><a href="/pages/about.html" id="nl-about">About Sticker Ninja</a></li>
+        <li><a href="https://contentika.com/about-us/" target="_blank">About Contentika</a></li>
+        <li><a href="https://contentika.com/contact/" target="_blank">Contact</a></li>
+        <li><a href="https://contentika.com/blogs/" target="_blank">Blog</a></li>
+      </ul>
+    </li>
+  </ul>
+  <div class="nav-actions">
+    <a href="https://contentika.com/contact/" target="_blank" class="btn-ghost">Contact</a>
+    <a href="https://calendly.com/contentika/let-s-talk" target="_blank" class="btn-primary">Book a call</a>
+  </div>
+  <button class="nav-burger" id="navBurger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="/pages/explore.html">Explore</a>
+  <a href="/pages/create.html">Create</a>
+  <a href="/pages/collections.html">Collections</a>
+  <a href="/pages/creators.html">Creators</a>
+  <a href="/pages/about.html">About</a>
+  <a href="https://contentika.com/contact/" target="_blank">Contact</a>
+  <a href="https://calendly.com/contentika/let-s-talk" target="_blank" class="btn-primary" style="margin-top:1rem;display:block;text-align:center;">Book a free call</a>
+</div>
+<section class="page-header">
+  <div class="container">
+    <span class="section-tag">4.2M+ packs</span>
+    <h1>Explore stickers</h1>
+    <p>Find, save, and mix stickers from millions of packs across every culture and vibe.</p>
+    <div style="margin-top:24px;max-width:560px;">
+      <div class="search-wrap"><span class="search-icon">&#128269;</span><input type="text" class="search-input" id="searchInput" placeholder="Search packs, stickers, moods..."/></div>
+      <div class="filter-row" id="filterRow"></div>
+    </div>
+  </div>
+</section>
+<div class="container">
+  <div class="explore-layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-area">
+      <h2 id="mainTitle">All packs</h2>
+      <div class="result-count" id="resultCount">Loading packs...</div>
+      <div class="sticker-pack-grid" id="packGrid"></div>
+    </main>
+  </div>
+</div>
+<button class="export-fab" id="exportFab">&#9889; Export to WhatsApp <span class="sel-count" id="selCount">0</span></button>
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="nav-logo" style="margin-bottom:14px;display:inline-flex;">
+        <span class="logo-mark-img">SN</span>
+        <span class="logo-text">Sticker<span class="logo-accent">Ninja</span></span>
+      </a>
+      <p>A Contentika multimedia product. The world's most powerful sticker platform for WhatsApp and beyond.</p>
+      <div class="footer-contentika-tag">Powered by <a href="https://contentika.com" target="_blank" class="contentika-link">Contentika</a> &mdash; Data-Driven Content Marketing</div>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/company/contentika" target="_blank" class="social-link">LinkedIn</a>
+        <a href="https://twitter.com/contentika" target="_blank" class="social-link">Twitter</a>
+        <a href="https://www.instagram.com/contentika" target="_blank" class="social-link">Instagram</a>
+        <a href="https://www.facebook.com/contentika" target="_blank" class="social-link">Facebook</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="fl-col"><h4>Product</h4><a href="/pages/explore.html">Explore</a><a href="/pages/create.html">Create</a><a href="/pages/collections.html">Collections</a><a href="/pages/creators.html">Creators</a></div>
+      <div class="fl-col"><h4>Company</h4><a href="/pages/about.html">About</a><a href="https://contentika.com/service/" target="_blank">Services</a><a href="https://contentika.com/contact/" target="_blank">Contact</a><a href="https://contentika.com/blogs/" target="_blank">Blog</a></div>
+      <div class="fl-col"><h4>Resources</h4><a href="https://contentika.com/case-studies/" target="_blank">Case Studies</a><a href="https://contentika.com/downloads/" target="_blank">Ebooks</a><a href="https://contentika.com/tools/" target="_blank">Tools</a><a href="https://contentika.com/terms-and-conditions/" target="_blank">Terms</a></div>
+      <div class="fl-col"><h4>Newsletter</h4><p style="font-size:0.8rem;color:var(--muted);margin-bottom:10px;line-height:1.5;">Content marketing tips, weekly.</p>
+        <div class="footer-newsletter"><input type="email" placeholder="your@email.com" class="nl-input" id="nlEmail"/><button class="btn-primary" style="padding:8px 14px;font-size:0.78rem;" onclick="nlSubmit()">Go</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <span>&copy; 2025 Prime Chale Inc dba Contentika&reg; &middot; Sticker Ninja. All rights reserved.</span>
+      <span>Made with &#10022; for expressers everywhere</span>
+    </div>
+  </div>
+</footer><script src="/js/main.js"></script>
+<script>function nlSubmit(){var v=document.getElementById("nlEmail").value.trim();if(!v||!v.includes("@")){showToast("Please enter a valid email");return;}showToast("Subscribed! Great content incoming.");document.getElementById("nlEmail").value="";}</script>
+<script>
+var selPacks = new Set();
+var curPacks = [];
+var FILTERS = ['All','Trending','Memes','Anime','Nollywood','K-pop','Reactions','Sports','Food','Cursed'];
+var SB_CATS = [
+  {e:'&#128293;',n:'Trending'},{e:'&#128514;',n:'Funny'},{e:'&#10084;&#65039;',n:'Love'},
+  {e:'&#128548;',n:'Reactions'},{e:'&#127757;',n:'Nollywood'},{e:'&#127800;',n:'Anime'},
+  {e:'&#9917;',n:'Sports'},{e:'&#127925;',n:'Music'},{e:'&#127829;',n:'Food'},
+  {e:'&#129313;',n:'Cursed'},{e:'&#128133;',n:'Aesthetic'},{e:'&#127881;',n:'Celebrations'}
+];
+
+document.addEventListener('DOMContentLoaded', function() {
+  curPacks = ALL_PACKS;
+  buildFilters();
+  buildSidebar();
+  renderPacks(ALL_PACKS);
+  document.getElementById('searchInput').addEventListener('input', onSearch);
+  var params = new URLSearchParams(window.location.search);
+  if (params.get('cat')) {
+    var c = params.get('cat');
+    document.getElementById('mainTitle').textContent = c.charAt(0).toUpperCase()+c.slice(1)+' packs';
+    filterText(c);
+  }
+});
+
+function buildFilters() {
+  var row = document.getElementById('filterRow');
+  FILTERS.forEach(function(f) {
+    var btn = document.createElement('button');
+    btn.className = 'filter-pill' + (f==='All'?' active':'');
+    btn.textContent = f;
+    btn.onclick = function() {
+      document.querySelectorAll('.filter-pill').forEach(function(x){x.classList.remove('active');});
+      btn.classList.add('active');
+      document.getElementById('mainTitle').textContent = (f==='All'?'All':f)+' packs';
+      f==='All' ? renderPacks(ALL_PACKS) : filterText(f);
+    };
+    row.appendChild(btn);
+  });
+}
+
+function buildSidebar() {
+  var sb = document.getElementById('sidebar');
+  var html = '<div class="sidebar-section"><h3>Categories</h3>';
+  SB_CATS.forEach(function(c,i) {
+    html += '<div class="s-cat" data-i="'+i+'"><span>'+c.e+'</span><span>'+c.n+'</span></div>';
+  });
+  html += '</div>';
+  html += '<div class="sidebar-section"><h3>Sort by</h3>';
+  html += '<div class="s-cat active"><span>&#128200;</span><span>Most Downloaded</span></div>';
+  html += '<div class="s-cat"><span>&#8987;</span><span>Newest</span></div>';
+  html += '<div class="s-cat"><span>&#11088;</span><span>Top Rated</span></div>';
+  html += '</div>';
+  sb.innerHTML = html;
+  sb.querySelectorAll('.s-cat[data-i]').forEach(function(el) {
+    el.onclick = function() {
+      sb.querySelectorAll('.s-cat').forEach(function(x){x.classList.remove('active');});
+      el.classList.add('active');
+      var name = SB_CATS[+el.dataset.i].n;
+      document.getElementById('mainTitle').textContent = name + ' packs';
+      filterText(name);
+    };
+  });
+}
+
+function filterText(q) {
+  var ql = q.toLowerCase();
+  var fl = ALL_PACKS.filter(function(p) {
+    return p.name.toLowerCase().includes(ql) || p.author.toLowerCase().includes(ql);
+  });
+  renderPacks(fl.length ? fl : ALL_PACKS);
+}
+
+function onSearch(e) {
+  var q = e.target.value.trim().toLowerCase();
+  renderPacks(q ? ALL_PACKS.filter(function(p) {
+    return p.name.toLowerCase().includes(q) || p.author.toLowerCase().includes(q);
+  }) : ALL_PACKS);
+}
+
+function renderPacks(packs) {
+  curPacks = packs;
+  var grid = document.getElementById('packGrid');
+  grid.innerHTML = '';
+  document.getElementById('resultCount').textContent = 'Showing ' + packs.length + ' packs';
+  if (!packs.length) {
+    grid.innerHTML = '<p class="no-results">No packs found. Try a different search.</p>';
+    return;
+  }
+  packs.forEach(function(pack) {
+    var isSel = selPacks.has(pack.name);
+    var card = document.createElement('div');
+    card.className = 'sticker-pack-card';
+    var cells = pack.emojis.map(function(em) {
+      return '<div class="spc-cell" style="background:'+pack.color+'">'+em+'</div>';
+    }).join('');
+    card.innerHTML =
+      '<div class="spc-preview" style="background:'+pack.color+'">'+cells+'</div>'+
+      '<div class="spc-info"><h4>'+pack.name+'</h4>'+
+      '<div class="spc-meta"><span class="spc-author">'+pack.author+'</span>'+
+      '<span class="spc-count">'+pack.count+' stickers</span></div></div>'+
+      '<div class="spc-actions">'+
+      '<button class="btn-ghost btn-sm sel-btn'+(isSel?' sel':'')+'">'+( isSel?'&#10003; Selected':'+ Select')+'</button>'+
+      '<button class="btn-primary btn-sm xbtn">Export &#9889;</button></div>';
+    var sb2 = card.querySelector('.sel-btn');
+    sb2.onclick = function(ev) {
+      ev.stopPropagation();
+      if (selPacks.has(pack.name)) {
+        selPacks.delete(pack.name);
+        sb2.innerHTML = '+ Select';
+        sb2.classList.remove('sel');
+      } else {
+        selPacks.add(pack.name);
+        sb2.innerHTML = '&#10003; Selected';
+        sb2.classList.add('sel');
+      }
+      updateFab();
+    };
+    card.querySelector('.xbtn').onclick = function(ev) {
+      ev.stopPropagation();
+      showToast('&#9889; Exporting "'+pack.name+'" to WhatsApp...');
+    };
+    grid.appendChild(card);
+  });
+}
+
+function updateFab() {
+  var c = selPacks.size;
+  document.getElementById('selCount').textContent = c;
+  document.getElementById('exportFab').classList.toggle('visible', c > 0);
+}
+
+document.getElementById('exportFab').onclick = function() {
+  showToast('&#9889; Exporting '+selPacks.size+' pack(s) to WhatsApp!');
+  selPacks.clear();
+  updateFab();
+  renderPacks(curPacks);
+};
+</script>
+</body></html>

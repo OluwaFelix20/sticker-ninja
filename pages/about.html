@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>About | Sticker Ninja by Contentika</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/main.css"/>
+<style>
+.about-hero{padding:100px 0 60px;background:linear-gradient(135deg,#1A1A1E 0%,#0D0D0F 100%);}
+.about-hero h1{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4rem);font-weight:800;letter-spacing:-0.04em;line-height:1.08;margin-bottom:20px;}
+.about-hero h1 em{font-style:normal;color:var(--orange);}
+.about-hero p{font-size:1.05rem;color:var(--light-muted);line-height:1.7;max-width:580px;margin-bottom:32px;}
+.about-meta{display:flex;gap:24px;flex-wrap:wrap;}
+.about-meta-item{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius-md);padding:16px 20px;text-align:center;}
+.about-meta-item .n{font-family:var(--font-display);font-size:1.8rem;font-weight:800;color:var(--orange);letter-spacing:-0.04em;}
+.about-meta-item .l{font-size:0.75rem;color:var(--muted);margin-top:2px;}
+.about-section{padding:80px 0;}
+.about-section.alt{background:var(--off-black);}
+.prose{max-width:720px;margin:0 auto;}
+.prose h2{font-family:var(--font-display);font-size:1.8rem;font-weight:800;letter-spacing:-0.03em;margin-bottom:16px;color:var(--white);}
+.prose p{font-size:1rem;line-height:1.75;color:var(--light-muted);margin-bottom:20px;}
+.prose p strong{color:var(--white);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+.about-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius-xl);padding:36px;}
+.about-card h3{font-family:var(--font-display);font-size:1.1rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:12px;color:var(--white);}
+.about-card p{font-size:0.9rem;line-height:1.65;color:var(--light-muted);}
+.about-card .icon{font-size:2.2rem;margin-bottom:16px;display:block;}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.value-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius-lg);padding:28px;}
+.value-card h4{font-family:var(--font-display);font-size:0.95rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:8px;color:var(--white);}
+.value-card p{font-size:0.85rem;color:var(--light-muted);line-height:1.6;}
+.phases{display:flex;flex-direction:column;gap:16px;}
+.phase{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius-lg);padding:24px;display:flex;gap:20px;align-items:flex-start;}
+.phase-num{font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--card-border);letter-spacing:-0.04em;line-height:1;flex-shrink:0;}
+.phase h4{font-family:var(--font-display);font-size:0.95rem;font-weight:700;margin-bottom:6px;color:var(--white);}
+.phase p{font-size:0.85rem;color:var(--light-muted);line-height:1.6;}
+.phase.active{border-color:rgba(232,98,42,0.3);background:rgba(232,98,42,0.04);}
+.phase.active .phase-num{color:var(--orange);}
+.phase-badge{background:rgba(232,98,42,0.1);color:var(--orange);border:1px solid rgba(232,98,42,0.2);border-radius:100px;padding:3px 10px;font-size:0.7rem;font-family:var(--font-display);font-weight:700;display:inline-block;margin-bottom:6px;}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr;}.values-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:480px){.values-grid{grid-template-columns:1fr;}.about-meta{gap:12px;}}
+</style>
+</head>
+<body><nav class="nav" id="nav">
+  <a href="/" class="nav-logo">
+    <span class="logo-mark-img">SN</span>
+    <span class="logo-text">Sticker<span class="logo-accent">Ninja</span></span>
+    <span class="logo-by">by Contentika</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/pages/explore.html" id="nl-explore">Explore</a></li>
+    <li><a href="/pages/create.html" id="nl-create">Create</a></li>
+    <li><a href="/pages/collections.html" id="nl-collections">Collections</a></li>
+    <li><a href="/pages/creators.html" id="nl-creators">Creators</a></li>
+    <li class="nav-dropdown">
+      <a href="#" onclick="return false">Company &#9662;</a>
+      <ul class="dropdown-menu">
+        <li><a href="/pages/about.html" id="nl-about">About Sticker Ninja</a></li>
+        <li><a href="https://contentika.com/about-us/" target="_blank">About Contentika</a></li>
+        <li><a href="https://contentika.com/contact/" target="_blank">Contact</a></li>
+      </ul>
+    </li>
+  </ul>
+  <div class="nav-actions">
+    <a href="https://contentika.com/contact/" target="_blank" class="btn-ghost">Contact</a>
+    <a href="https://calendly.com/contentika/let-s-talk" target="_blank" class="btn-primary">Book a call</a>
+  </div>
+  <button class="nav-burger" id="navBurger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="/pages/explore.html">Explore</a><a href="/pages/create.html">Create</a>
+  <a href="/pages/collections.html">Collections</a><a href="/pages/creators.html">Creators</a>
+  <a href="/pages/about.html">About</a>
+  <a href="https://calendly.com/contentika/let-s-talk" target="_blank" class="btn-primary" style="margin-top:1rem;display:block;text-align:center;">Book a free call</a>
+</div>
+<script>(function(){var p=location.pathname.split('/').pop().replace('.html','');var el=document.getElementById('nl-'+p);if(el)el.style.color='var(--orange)';})()</script>
+<section class="about-hero">
+  <div class="container">
+    <span class="section-tag">Our story</span>
+    <h1>Where <em>data-driven</em> content<br/>meets expressive communication.</h1>
+    <p>Sticker Ninja is Contentika's answer to a gap in the market: the world has 2.8 billion WhatsApp users who communicate daily through stickers, yet no platform had been built to serve them properly. We built that platform.</p>
+    <div class="about-meta">
+      <div class="about-meta-item"><div class="n">4.2M+</div><div class="l">Sticker packs</div></div>
+      <div class="about-meta-item"><div class="n">12K+</div><div class="l">Active creators</div></div>
+      <div class="about-meta-item"><div class="n">180+</div><div class="l">Countries served</div></div>
+      <div class="about-meta-item"><div class="n">$2.4M</div><div class="l">Paid to creators in 2024</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="about-section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="prose" style="max-width:100%">
+        <h2>Why we built this</h2>
+        <p>At <strong>Contentika</strong>, we help brands build visibility and engage audiences through strategic SEO and content marketing. Over years of work, one pattern kept appearing: <strong>multimedia content</strong> &mdash; and stickers specifically &mdash; consistently drove higher engagement rates than plain text.</p>
+        <p>Yet the tools for creating and distributing sticker content were fragmented, basic, and creator-unfriendly. WAStickerApps, Sticker.ly and similar platforms lacked customisation, offered no meaningful monetisation, and ignored the rich cultural diversity of global WhatsApp users.</p>
+        <p>Sticker Ninja fixes all of that. The <strong>Mass Export Tool</strong> &mdash; our core differentiator &mdash; lets you curate stickers from dozens of packs and export them as a single custom WhatsApp pack in one click. No other platform does this.</p>
+        <a href="/pages/explore.html" class="btn-primary btn-lg" style="display:inline-flex;align-items:center;gap:8px;">Explore the platform &#8594;</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="about-card">
+          <span class="icon">&#9889;</span>
+          <h3>Mass Export Tool</h3>
+          <p>Select stickers from multiple packs, curate your own collection, and export as a single WhatsApp pack &mdash; one click.</p>
+        </div>
+        <div class="about-card">
+          <span class="icon">&#129302;</span>
+          <h3>AI-first discovery</h3>
+          <p>Every sticker uploaded is automatically categorised, tagged, and ranked. Creators never have to worry about discoverability.</p>
+        </div>
+        <div class="about-card">
+          <span class="icon">&#128176;</span>
+          <h3>Creator economy</h3>
+          <p>80% revenue share, zero upload cost, global reach. We built a genuine creator economy around sticker content.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-section alt">
+  <div class="container">
+    <div class="section-header"><span class="section-tag">What we stand for</span><h2>Our values</h2></div>
+    <div class="values-grid">
+      <div class="value-card"><h4>&#127757; Culture-first</h4><p>Sticker culture is deeply local. Bollywood, Nollywood, K-pop, Latam memes &mdash; we celebrate all of it with dedicated regional packs.</p></div>
+      <div class="value-card"><h4>&#10024; Creator-first</h4><p>We exist to give creators an audience and income. 80% revenue share, zero barriers to upload, and real marketing behind every pack.</p></div>
+      <div class="value-card"><h4>&#128202; Data-driven</h4><p>Contentika's DNA is in our platform. Every feature is built on data &mdash; what content performs, what categories trend, what drives export rates.</p></div>
+      <div class="value-card"><h4>&#128736; Simple by design</h4><p>The best sticker platform is the one people actually use. We obsess over reducing friction from discovery to WhatsApp export.</p></div>
+      <div class="value-card"><h4>&#128293; Community-powered</h4><p>Curated collections, trending packs, creator leaderboards &mdash; the community surfaces the best content, not algorithms alone.</p></div>
+      <div class="value-card"><h4>&#128170; Safe and moderated</h4><p>AI + human moderation, clear copyright policies, and a transparent DMCA process. A platform creators and users can trust.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="about-section">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <div class="section-header" style="text-align:left;margin-bottom:32px;">
+          <span class="section-tag">Where we're headed</span>
+          <h2>The roadmap</h2>
+        </div>
+        <div class="phases">
+          <div class="phase active">
+            <div class="phase-num">01</div>
+            <div>
+              <div class="phase-badge">Live now</div>
+              <h4>MVP &mdash; Core discovery &amp; export</h4>
+              <p>Sticker discovery, bulk download, WhatsApp export, user accounts, and the Mass Export Tool.</p>
+            </div>
+          </div>
+          <div class="phase">
+            <div class="phase-num">02</div>
+            <div>
+              <h4>Growth &mdash; Creator tools</h4>
+              <p>Upload functionality, AI tagging, multi-language support, and Telegram integration.</p>
+            </div>
+          </div>
+          <div class="phase">
+            <div class="phase-num">03</div>
+            <div>
+              <h4>Community &mdash; Social features</h4>
+              <p>Ratings, comments, sticker challenges, influencer partnerships, and shareable collections.</p>
+            </div>
+          </div>
+          <div class="phase">
+            <div class="phase-num">04</div>
+            <div>
+              <h4>Monetisation &mdash; Premium &amp; marketplace</h4>
+              <p>Premium membership, creator marketplace, sponsored packs, and brand partnerships.</p>
+            </div>
+          </div>
+          <div class="phase">
+            <div class="phase-num">05</div>
+            <div>
+              <h4>Global scaling &mdash; Multi-platform</h4>
+              <p>Telegram, iMessage integration, and partnerships with global entertainers and brands.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="prose" style="max-width:100%">
+        <h2>Backed by Contentika</h2>
+        <p>Sticker Ninja is built and operated by <strong><a href="https://contentika.com" target="_blank" style="color:var(--orange);">Contentika</a></strong>, a data-driven content marketing agency that has helped brands including Catawiki, UPay Technology, Solevant, and Three Movers grow their online presence.</p>
+        <p>Our expertise in <strong>SEO, content strategy, and multimedia content</strong> is baked directly into Sticker Ninja. We understand how content spreads, what makes it sticky (no pun intended), and how to build platforms that creators and audiences love.</p>
+        <p>Want to partner, collaborate, or just say hello? We'd love to hear from you.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="https://contentika.com/contact/" target="_blank" class="btn-primary btn-lg">Contact us</a>
+          <a href="https://calendly.com/contentika/let-s-talk" target="_blank" class="btn-ghost btn-lg">Book a strategy call</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="cta-bg"><div class="cta-blob"></div></div>
+  <div class="container cta-inner">
+    <h2>Ready to express everything?</h2>
+    <p>Join 12,000+ creators and millions of sticker lovers worldwide.</p>
+    <div class="cta-actions">
+      <a href="/pages/explore.html" class="btn-primary btn-lg btn-white">Start exploring</a>
+      <a href="/pages/creators.html" class="btn-ghost btn-lg btn-ghost-white">Become a creator</a>
+    </div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="nav-logo" style="margin-bottom:14px;display:inline-flex;">
+        <span class="logo-mark-img">SN</span><span class="logo-text">Sticker<span class="logo-accent">Ninja</span></span>
+      </a>
+      <p>A Contentika multimedia product. The world's most powerful sticker platform for WhatsApp and beyond.</p>
+      <div class="footer-contentika-tag">Powered by <a href="https://contentika.com" target="_blank" class="contentika-link">Contentika</a> &mdash; Data-Driven Content Marketing</div>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/company/contentika" target="_blank" class="social-link">LinkedIn</a>
+        <a href="https://twitter.com/contentika" target="_blank" class="social-link">Twitter</a>
+        <a href="https://www.instagram.com/contentika" target="_blank" class="social-link">Instagram</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="fl-col"><h4>Product</h4><a href="/pages/explore.html">Explore</a><a href="/pages/create.html">Create</a><a href="/pages/collections.html">Collections</a><a href="/pages/creators.html">Creators</a></div>
+      <div class="fl-col"><h4>Company</h4><a href="/pages/about.html">About</a><a href="https://contentika.com/service/" target="_blank">Services</a><a href="https://contentika.com/contact/" target="_blank">Contact</a><a href="https://contentika.com/blogs/" target="_blank">Blog</a></div>
+      <div class="fl-col"><h4>Resources</h4><a href="https://contentika.com/case-studies/" target="_blank">Case Studies</a><a href="https://contentika.com/downloads/" target="_blank">Ebooks</a><a href="https://contentika.com/tools/" target="_blank">Tools</a><a href="https://contentika.com/terms-and-conditions/" target="_blank">Terms</a></div>
+      <div class="fl-col"><h4>Newsletter</h4><p style="font-size:0.8rem;color:var(--muted);margin-bottom:10px;">Tips weekly.</p>
+        <div class="footer-newsletter">
+          <input type="email" placeholder="your@email.com" class="nl-input" id="nlEmail"/>
+          <button class="btn-primary" style="padding:8px 14px;font-size:0.78rem;" id="nlBtn">Go</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <span>&#169; 2025 Prime Chale Inc dba Contentika&#174; &middot; Sticker Ninja. All rights reserved.</span>
+      <span>Made with &#10022; for expressers everywhere</span>
+    </div>
+  </div>
+</footer>
+<script>(function(){var b=document.getElementById('nlBtn');if(b)b.onclick=function(){var v=document.getElementById('nlEmail').value.trim();if(!v||!v.includes('@')){showToast('Enter a valid email');return;}showToast('Subscribed!');document.getElementById('nlEmail').value='';}})()</script>
+<script src="/js/main.js"></script>
+</body>
+</html>
